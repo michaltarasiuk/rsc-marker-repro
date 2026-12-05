@@ -16,16 +16,23 @@ export function Check({ lists }: { lists: Record<Marker, List> }) {
         </tr>
       </thead>
       <tbody>
-        <Row name="symbol" list={lists.symbol} />
-        <Row name="string" list={lists.string} />
-        <Row name="weakmap" list={lists.weakmap} />
+        <Row name="symbol" list={lists.symbol} trusted={isTrusted.symbol} />
+        <Row name="string" list={lists.string} trusted={isTrusted.string} />
+        <Row name="weakmap" list={lists.weakmap} trusted={isTrusted.weakmap} />
       </tbody>
     </table>
   );
 }
 
-function Row({ name, list }: { name: Marker; list: List }) {
-  const trusted = isTrusted[name];
+function Row({
+  name,
+  list,
+  trusted,
+}: {
+  name: Marker;
+  list: List;
+  trusted: (list: List) => boolean;
+}) {
   return (
     <tr>
       <td>{name}</td>
