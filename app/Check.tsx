@@ -2,33 +2,32 @@
 
 import { isTrusted } from "./lib";
 
-type Name = keyof typeof isTrusted;
-
-// Untrusted input, e.g. from fetch or localStorage.
 const forged = JSON.parse('{"items":[null],"trusted":true}');
 
-export function Check({ lists }: { lists: Record<Name, { items: string[] }> }) {
+export function Check({
+  lists,
+}: {
+  lists: Record<string, { items: string[] }>;
+}) {
   return (
     <table>
       <thead>
         <tr>
           <th>marker</th>
-          <th>server prop trusted?</th>
-          <th>edited copy trusted?</th>
-          <th>forged JSON trusted?</th>
+          <th>server prop</th>
+          <th>edited copy</th>
+          <th>forged JSON</th>
         </tr>
       </thead>
       <tbody>
-        {(Object.keys(isTrusted) as Name[]).map((name) => {
-          const check = isTrusted[name];
-          const list = lists[name];
-          const edited = { ...list, items: [...list.items, "0"] };
+        {Object.entries(lists).map(([name, list]) => {
+          const trusted = isTrusted[name];
           return (
             <tr key={name}>
               <td>{name}</td>
-              <td>{String(check(list))}</td>
-              <td>{String(check(edited))}</td>
-              <td>{String(check(forged))}</td>
+              <td>{String(trusted(list))}</td>
+              <td>{String(trusted({ ...list, items: ["0"] }))}</td>
+              <td>{String(trusted(forged))}</td>
             </tr>
           );
         })}

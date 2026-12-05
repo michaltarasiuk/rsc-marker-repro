@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "next": "16.5.0",
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
+    "prettier": "^3.10.2",
     "typescript": "^5"
   }
 }

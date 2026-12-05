@@ -11,7 +11,7 @@ export const prepare = {
   },
 };
 
-export const isTrusted = {
+export const isTrusted: Record<string, (list: object) => boolean> = {
   symbol: (list: object) => SYMBOL in list,
   string: (list: object) => "trusted" in list,
   weakmap: (list: object) => trusted.has(list),

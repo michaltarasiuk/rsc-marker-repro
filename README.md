@@ -9,7 +9,7 @@ npm run dev
 ```
 
 | marker  | server prop trusted? | edited copy trusted? | forged JSON trusted? |
-|---------|----------------------|----------------------|----------------------|
+| ------- | -------------------- | -------------------- | -------------------- |
 | symbol  | false + RSC error    | false                | false                |
 | string  | true                 | **true**             | **true**             |
 | weakmap | false                | false                | false                |
