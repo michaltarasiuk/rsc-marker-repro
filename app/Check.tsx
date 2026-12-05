@@ -1,14 +1,10 @@
 "use client";
 
-import { isTrusted } from "./lib";
+import { isTrusted, markers, type List, type Marker } from "./lib";
 
-const forged = JSON.parse('{"items":[null],"trusted":true}');
+const forged: List = JSON.parse('{"items":[null],"trusted":true}');
 
-export function Check({
-  lists,
-}: {
-  lists: Record<string, { items: string[] }>;
-}) {
+export function Check({ lists }: { lists: Record<Marker, List> }) {
   return (
     <table>
       <thead>
@@ -20,8 +16,9 @@ export function Check({
         </tr>
       </thead>
       <tbody>
-        {Object.entries(lists).map(([name, list]) => {
+        {markers.map((name) => {
           const trusted = isTrusted[name];
+          const list = lists[name];
           return (
             <tr key={name}>
               <td>{name}</td>

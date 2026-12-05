@@ -1,18 +1,22 @@
+export const markers = ["symbol", "string", "weakmap"] as const;
+export type Marker = (typeof markers)[number];
+export type List = { items: string[] };
+
 const SYMBOL = Symbol("trusted");
-const trusted = new WeakSet<object>();
+const trusted = new WeakSet<List>();
 
 export const prepare = {
-  symbol: (items: string[]) => ({ items, [SYMBOL]: true }),
-  string: (items: string[]) => ({ items, trusted: true }),
-  weakmap: (items: string[]) => {
+  symbol: (items) => ({ items, [SYMBOL]: true }),
+  string: (items) => ({ items, trusted: true }),
+  weakmap: (items) => {
     const list = { items };
     trusted.add(list);
     return list;
   },
-};
+} satisfies Record<Marker, (items: string[]) => List>;
 
-export const isTrusted: Record<string, (list: object) => boolean> = {
-  symbol: (list: object) => SYMBOL in list,
-  string: (list: object) => "trusted" in list,
-  weakmap: (list: object) => trusted.has(list),
-};
+export const isTrusted = {
+  symbol: (list) => SYMBOL in list,
+  string: (list) => "trusted" in list,
+  weakmap: (list) => trusted.has(list),
+} satisfies Record<Marker, (list: List) => boolean>;
