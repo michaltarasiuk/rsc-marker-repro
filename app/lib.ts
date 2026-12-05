@@ -1,5 +1,4 @@
-export const markers = ["symbol", "string", "weakmap"] as const;
-export type Marker = (typeof markers)[number];
+export type Marker = "symbol" | "string" | "weakmap";
 export type List = { items: string[] };
 
 const SYMBOL = Symbol("trusted");
